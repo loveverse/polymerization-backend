@@ -24,7 +24,7 @@ spring:
     url:
   redis:
     username: root
-    password: 123456
+#    password: 123456
     database: 2
     host: redis
     port: 6379

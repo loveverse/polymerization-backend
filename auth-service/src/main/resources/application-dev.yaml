@@ -3,6 +3,7 @@ DATABASE_IP: 192.168.37.20
 DATABASE_PORT: 3306
 DATABASE_NAME: auth_dev
 
+# 服务在不同机器上须重新指定ip
 spring:
   cloud:
     nacos:
