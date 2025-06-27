@@ -1,5 +1,5 @@
 # 源镜像：docker.io/openjdk:8-jdk-slim
-FROM swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/openjdk:8-jdk-slim-linuxarm64
+FROM swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/openjdk:8-jdk-slim
 WORKDIR /javaserver
 RUN mkdir -p config && mkdir -p jar
 # 复制构建结果（使用通配符匹配版本号）
