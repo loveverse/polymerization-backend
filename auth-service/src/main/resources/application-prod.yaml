@@ -16,7 +16,7 @@ spring:
         # 禁用配置中心
       #        enabled: false
       discovery:
-        server-addr: nacos_server:9848
+        server-addr: nacos_server:8848
         namespace: 9c63989b-b5c7-4593-a30d-9fa409f546ee
   datasource:
     username: root
