@@ -1,5 +1,5 @@
 # mysql 自定义字段
-DATABASE_IP: 192.168.37.20
+DATABASE_IP: mysql
 DATABASE_PORT: 3306
 DATABASE_NAME: auth_prod
 
@@ -9,8 +9,8 @@ spring:
     nacos:
       config:
         # 因为服务编排 nacos 在 backend 网络中，启动时也需要在 backend 网络中
-#        server-addr: nacos_server:8848
-        server-addr: 192.168.37.20:8848
+        server-addr: nacos_server:8848
+#        server-addr: 192.168.37.20:8848
         file-extension: yaml
         namespace: 9c63989b-b5c7-4593-a30d-9fa409f546ee
         # 禁用配置中心
@@ -26,5 +26,5 @@ spring:
     username: root
     password: 123456
     database: 2
-    host: ${DATABASE_IP}
+    host: redis
     port: 6379
