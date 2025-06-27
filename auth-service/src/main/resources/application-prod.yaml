@@ -1,0 +1,29 @@
+# mysql 自定义字段
+DATABASE_IP: 127.0.0.1
+DATABASE_PORT: 3306
+DATABASE_NAME: auth_prod
+
+# 服务在不同机器上须重新指定ip
+spring:
+  cloud:
+    nacos:
+      config:
+        # 因为服务编排 nacos 在 backend 网络中，启动时也需要在 backend 网络中
+        server-addr: nacos_server:8848
+        file-extension: yaml
+        namespace: 9c63989b-b5c7-4593-a30d-9fa409f546ee
+        # 禁用配置中心
+      #        enabled: false
+      discovery:
+        server-addr: nacos_server:8848
+        namespace: 9c63989b-b5c7-4593-a30d-9fa409f546ee
+  datasource:
+    username: root
+    password: 123456
+    url:
+  redis:
+    username: root
+    password: 123456
+    database: 2
+    host: ${DATABASE_IP}
+    port: 6379
