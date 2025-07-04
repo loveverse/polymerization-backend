@@ -9,14 +9,14 @@ spring:
     nacos:
       config:
         # 因为服务编排 nacos 在 backend 网络中，启动时也需要在 backend 网络中
-        server-addr: nacos_server:8848
+        server-addr: nacos:8848
 #        server-addr: 192.168.37.20:8848
         file-extension: yaml
         namespace: 9c63989b-b5c7-4593-a30d-9fa409f546ee
         # 禁用配置中心
       #        enabled: false
       discovery:
-        server-addr: nacos_server:8848
+        server-addr: nacos:8848
         namespace: 9c63989b-b5c7-4593-a30d-9fa409f546ee
   datasource:
     username: root
