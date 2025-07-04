@@ -4,7 +4,7 @@ WORKDIR /javaserver
 RUN mkdir -p conf && mkdir -p target
 # 复制构建结果（使用通配符匹配版本号）
 COPY auth-service/target/auth-service-*.jar ./target/
-COPY auth-service/src/main/resources/application*.yaml ./conf/
+COPY auth-service/src/main/resources/application-*.yaml ./conf/
 EXPOSE 30200
 # 启动命令（带JVM参数）
 CMD sh -c "java -jar /javaserver/target/$(ls /javaserver/target | grep '.jar$' | head -n 1) --spring.config.additional-location=file:/javaserver/conf/"
