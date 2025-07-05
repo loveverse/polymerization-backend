@@ -9,10 +9,7 @@ import com.loveverse.auth.request.SysRoleDTO;
 import com.loveverse.auth.response.SysDictVO;
 import com.loveverse.auth.response.SysModuleVO;
 import com.loveverse.auth.response.SysRoleVO;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.Mappings;
-import org.mapstruct.Named;
+import org.mapstruct.*;
 
 
 /**
@@ -38,6 +35,10 @@ public interface SystemConverter {
     })
     SysRole convertRoleToEntity(SysRoleDTO sysRoleDTO);
 
+    @Mappings({
+            @Mapping(target = "valid", ignore = true),
+            @Mapping(target = "version", ignore = true)
+    })
     SysRoleVO convertRoleToVO(SysRole sysRole);
 
     @Mappings({
@@ -49,6 +50,10 @@ public interface SystemConverter {
     })
     SysModule convertModuleToEntity(SysModuleDTO sysModuleDTO);
 
+    @Mappings({
+            @Mapping(target = "valid", ignore = true),
+            @Mapping(target = "version", ignore = true)
+    })
     SysModuleVO convertModuleToVO(SysModule sysModule);
 
     @Mappings({
@@ -60,6 +65,10 @@ public interface SystemConverter {
     })
     SysDict convertDictToEntity(SysDictDTO sysDictDTO);
 
+    @Mappings({
+            @Mapping(target = "valid", ignore = true),
+            @Mapping(target = "version", ignore = true)
+    })
     SysDictVO convertDictToVO(SysDict sysDict);
 
     //SysDictItem convertDictItemToEntity(SysDictItemDTO sysDictItemDTO);

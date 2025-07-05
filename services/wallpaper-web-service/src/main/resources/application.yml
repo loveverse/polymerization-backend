@@ -1,7 +1,7 @@
 server:
   servlet:
     context-path: /wallpaper-web-api
-  port: 30300
+  port: 30013
 spring:
   application:
     name: wallpaper-web-service

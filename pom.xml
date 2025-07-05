@@ -35,6 +35,7 @@
 
         <!-- 打包部署插件相关 -->
         <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
+        <maven-jar-plugin.version>3.4.1</maven-jar-plugin.version>
         <flatten-maven-plugin.version>1.6.0</flatten-maven-plugin.version>
     </properties>
     <!-- 所有模块都会导入的依赖 -->
@@ -112,11 +113,23 @@
                     <exclude>**/*controller.html</exclude>
                 </excludes>
             </resource>
-            <!-- 启用资源过滤 -->
+            <!-- 主资源目录（启用过滤,仅打包 application.yaml） -->
             <resource>
                 <directory>src/main/resources</directory>
-                <filtering>true</filtering>
+<!--                <filtering>true</filtering> &lt;!&ndash; 关键：启用占位符替换 &ndash;&gt;-->
+                <excludes>
+                    <exclude>application*.yaml</exclude> <!-- 排除所有配置不会到jar中，分离配置文件 -->
+
+                </excludes>
             </resource>
+            <!-- 其他资源（不启用过滤） -->
+<!--            <resource>-->
+<!--                <directory>src/main/resources</directory>-->
+<!--                <filtering>false</filtering>-->
+<!--                <excludes>-->
+<!--                    <exclude>application.yaml</exclude>-->
+<!--                </excludes>-->
+<!--            </resource>-->
         </resources>
         <pluginManagement>
             <plugins>
@@ -183,6 +196,35 @@
                     <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-configs</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/conf</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>src/main/resources</directory>
+                                    <includes>
+                                        <!-- 动态匹配当前 profile 的配置文件 -->
+                                        <include>application.yaml</include>
+                                        <include>application-${profileActive}.yaml</include>
+                                    </includes>
+                                    <filtering>true</filtering>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
     <!--项目依赖库的仓库地址-->
@@ -210,22 +252,22 @@
         </pluginRepository>
     </pluginRepositories>
 
-    <!--    <profiles>-->
-    <!--        &lt;!&ndash; dev开发环境配置,prod为生产环境配置,没有测试人员暂不配置test &ndash;&gt;-->
-    <!--        <profile>-->
-    <!--            <id>dev</id>-->
-    <!--            <properties>-->
-    <!--                <profileActive>dev</profileActive>-->
-    <!--            </properties>-->
-    <!--            <activation>-->
-    <!--                <activeByDefault>true</activeByDefault>-->
-    <!--            </activation>-->
-    <!--        </profile>-->
-    <!--        <profile>-->
-    <!--            <id>prod</id>-->
-    <!--            <properties>-->
-    <!--                <profileActive>prod</profileActive>-->
-    <!--            </properties>-->
-    <!--        </profile>-->
-    <!--    </profiles>-->
+        <profiles>
+            <!-- dev开发环境配置,prod为生产环境配置,没有测试人员暂不配置test -->
+            <profile>
+                <id>dev</id>
+                <properties>
+                    <profileActive>dev</profileActive>
+                </properties>
+                <activation>
+                    <activeByDefault>true</activeByDefault>
+                </activation>
+            </profile>
+            <profile>
+                <id>prod</id>
+                <properties>
+                    <profileActive>prod</profileActive>
+                </properties>
+            </profile>
+        </profiles>
 </project>
