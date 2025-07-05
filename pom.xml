@@ -35,7 +35,7 @@
 
         <!-- 打包部署插件相关 -->
         <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
-        <maven-jar-plugin.version>3.4.1</maven-jar-plugin.version>
+        <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
         <flatten-maven-plugin.version>1.6.0</flatten-maven-plugin.version>
     </properties>
     <!-- 所有模块都会导入的依赖 -->
@@ -119,7 +119,6 @@
 <!--                <filtering>true</filtering> &lt;!&ndash; 关键：启用占位符替换 &ndash;&gt;-->
                 <excludes>
                     <exclude>application*.yaml</exclude> <!-- 排除所有配置不会到jar中，分离配置文件 -->
-
                 </excludes>
             </resource>
             <!-- 其他资源（不启用过滤） -->
@@ -200,7 +199,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
-                <version>3.3.1</version>
+                <version>${maven-resources-plugin.version}</version>
                 <executions>
                     <execution>
                         <id>copy-configs</id>
