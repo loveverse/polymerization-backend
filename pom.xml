@@ -113,14 +113,18 @@
                     <exclude>**/*controller.html</exclude>
                 </excludes>
             </resource>
-            <!-- 主资源目录（启用过滤,仅打包 application.yaml） -->
             <resource>
                 <directory>src/main/resources</directory>
-<!--                <filtering>true</filtering> &lt;!&ndash; 关键：启用占位符替换 &ndash;&gt;-->
-                <excludes>
-                    <exclude>application*.yaml</exclude> <!-- 排除所有配置不会到jar中，分离配置文件 -->
-                </excludes>
+                <filtering>true</filtering>
             </resource>
+            <!-- 主资源目录（启用过滤,仅打包 application.yaml） -->
+<!--            <resource>-->
+<!--                <directory>src/main/resources</directory>-->
+<!--                <filtering>true</filtering> &lt;!&ndash; 关键：启用占位符替换 &ndash;&gt;-->
+<!--                <excludes>-->
+<!--                    <exclude>application*.yaml</exclude> &lt;!&ndash; 排除所有配置不会到jar中，分离配置文件 &ndash;&gt;-->
+<!--                </excludes>-->
+<!--            </resource>-->
             <!-- 其他资源（不启用过滤） -->
 <!--            <resource>-->
 <!--                <directory>src/main/resources</directory>-->

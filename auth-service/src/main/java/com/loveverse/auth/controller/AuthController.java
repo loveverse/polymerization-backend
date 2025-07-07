@@ -3,6 +3,7 @@ package com.loveverse.auth.controller;
 import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.LineCaptcha;
 import com.github.xiaoymin.knife4j.annotations.ApiSupport;
+import com.loveverse.auth.config.JwtProperties;
 import com.loveverse.auth.constant.RedisKeyConstant;
 import com.loveverse.auth.request.UserLoginDTO;
 import com.loveverse.auth.response.UserAuthorityInfoVO;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.servlet.http.HttpServletResponse;
 import javax.validation.Valid;
 import java.io.IOException;
+import java.util.HashMap;
 
 /**
  * @author love
@@ -38,6 +40,7 @@ public class AuthController {
     private final AuthService authService;
     private final RedisUtils redisUtils;
     private final SysUserService sysUserService;
+    private final JwtProperties jwtProperties;
 
     @PostMapping("/register")
     public ResponseData<Void> register() {
@@ -88,15 +91,17 @@ public class AuthController {
     //@Deprecated
     @Operation(summary = "测试", deprecated = true)
     @GetMapping(value = "/test"/*, produces = "image/jpeg"*/)   // Todo 没有参数指定在文档有效果
-    public ResponseData<String> hello() {
+    public ResponseData<HashMap<String, String>> hello() {
         //throw new BadCredentialsException("手动触发认证异常");
-        return ResponseCode.SUCCESS.getResponse("测试指定返回类型", "hello");
+        HashMap<String, String> jwtMap = new HashMap<>();
+        jwtMap.put("header", jwtProperties.getHeader());
+        return ResponseCode.SUCCESS.getResponse("测试指定返回类型", jwtMap);
     }
 
     @Operation(summary = "获取登录用户的权限信息")
     @GetMapping("/authority-info/{id}")
     public ResponseData<UserAuthorityInfoVO> getUserAuthorityInfo(@PathVariable("id") Long id) {
-        UserAuthorityInfoVO userAuthorityInfoVO =  sysUserService.getUserAuthorityInfo(id);
+        UserAuthorityInfoVO userAuthorityInfoVO = sysUserService.getUserAuthorityInfo(id);
         return ResponseCode.SUCCESS.getResponse(userAuthorityInfoVO);
     }
 }

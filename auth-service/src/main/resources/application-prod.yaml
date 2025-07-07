@@ -14,7 +14,7 @@ spring:
         file-extension: yaml
         namespace: 9c63989b-b5c7-4593-a30d-9fa409f546ee
         # 禁用配置中心
-      #        enabled: false
+        # enabled: false
       discovery:
         server-addr: nacos:8848
         namespace: 9c63989b-b5c7-4593-a30d-9fa409f546ee

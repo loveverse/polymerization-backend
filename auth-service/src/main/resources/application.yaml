@@ -16,8 +16,9 @@ spring:
     active: @profileActive@
   config:
     import:
+      # 文件优先级：file: > nacos: > classpath:
       - optional:classpath:application-@profileActive@.yaml # 加载【本地】配置
-      - optional:nacos:${spring.application.name}-@profileActive@.yaml # 加载【Nacos】的配置
+      - optional:nacos:${spring.application.name}-@profileActive@.yaml # 加载【Nacos】的配置（优先级高）
   redis:
     host: ${spring.redis.host:192.168.37.20}
     port: ${spring.redis.port:6379}
