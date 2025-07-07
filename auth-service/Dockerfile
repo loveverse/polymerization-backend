@@ -6,7 +6,6 @@ RUN mkdir -p conf && mkdir -p target
 COPY auth-service/target/auth-service-*.jar ./target/
 COPY auth-service/target/conf/application*.yaml ./conf/
 EXPOSE 30012
-
 ENV TZ=Asia/Shanghai
 # 启动命令（带JVM参数）
 CMD sh -c "java -jar /javaserver/target/$(ls /javaserver/target | grep '.jar$' | head -n 1) --spring.config.additional-location=file:/javaserver/conf/"
