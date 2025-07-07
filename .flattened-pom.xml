@@ -115,9 +115,6 @@
       <resource>
         <filtering>true</filtering>
         <directory>src/main/resources</directory>
-        <excludes>
-          <exclude>application*.yaml</exclude>
-        </excludes>
       </resource>
     </resources>
     <finalName>${jar-name}</finalName>

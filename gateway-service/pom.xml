@@ -3,15 +3,15 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>gateway-service</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>gateway-service</name>
-    <description>gateway</description>
     <parent>
         <groupId>com.loveverse</groupId>
         <artifactId>polymerization-backend</artifactId>
         <version>${revision}</version>
     </parent>
+
+    <artifactId>gateway-service</artifactId>
+    <name>gateway-service</name>
+    <description>网关服务</description>
 
     <dependencies>
         <!-- 网关核心 -->

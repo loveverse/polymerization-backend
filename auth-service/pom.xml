@@ -10,7 +10,9 @@
     </parent>
     <!-- 去掉下面分组，服务会打包到 com.loveverse -->
     <!--    <groupId>com.loveverse.auth</groupId>-->
+    <name>auth-service</name>
     <artifactId>auth-service</artifactId>
+    <description>认证服务</description>
 
 
     <dependencies>
