@@ -1,0 +1,141 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+# All Vagrant configuration is done below. The "2" in Vagrant.configure
+# configures the configuration version (we support older styles for
+# backwards compatibility). Please don't change it unless you know what
+# you're doing.
+Vagrant.configure("2") do |config|
+  # The most common configuration options are documented and commented below.
+  # For a complete reference, please see the online documentation at
+  # https://docs.vagrantup.com.
+
+  # Every Vagrant development environment requires a box. You can search for
+  # boxes at https://vagrantcloud.com/search.
+
+  # 注意事项：
+	# - 需要根据不同虚拟机下载不同环境
+	# - 使用 vm ware 还需要下载 vagrant plugin install vagrant-vmware-desktop 和 vagrant-vmware-utility
+
+  # 下载地址：https://portal.cloud.hashicorp.com/vagrant/discover/generic/ubuntu2204
+  config.vm.define 'ubuntu22' do |ubuntu|
+		ubuntu.vm.box = 'ubuntu22'
+
+		# Vagrant 三种常见网络模式及配置：
+		# 1. NAT 模式（默认）：
+		#    - 虚拟机通过宿主机的网络间接访问外部网络（如互联网），自身隐藏在宿主机后，外界无法直接访问虚拟机。
+		#    - `forwarded_port` 是 NAT 模式下的端口转发配置（非独立模式），用于将宿主机端口映射到虚拟机端口（如 SSH 连接）。
+		#    - 适用场景：仅需虚拟机访问互联网，无需被外部网络直接访问（如基础开发环境）。
+
+		# 2. private_network（私有网络/主机仅模式）：
+		#    - 虚拟机与宿主机组成独立的私有网络，仅宿主机和同私有网络的虚拟机可相互通信，与物理网络隔离。
+		#    - 通常需配置静态 IP，方便宿主机固定连接虚拟机。
+		#    - 适用场景：多虚拟机内部通信、宿主机与虚拟机之间的私密通信（无需暴露到物理网络）。
+
+		# 3. public_network（公共网络/桥接模式）：
+		#    - 虚拟机直接连接到宿主机所在的物理网络（如局域网），拥有独立的物理网络 IP，可被局域网内其他设备直接访问。
+		#    - 适用场景：需虚拟机作为局域网内独立设备提供服务（如测试局域网内的服务可用性）。
+
+		# 以下配置会生成3个网络适配器（以VMWare为例）：
+		# 1. 默认的 NAT 模式适配器（vmnet8）：用于虚拟机访问外部网络。
+		# 2. private_network 适配器（vmnet1）：私有网络，通过静态 IP 实现宿主机与虚拟机的稳定通信（如 SSH）。
+		# 3. public_network 适配器（vmnet0）：桥接模式，使虚拟机接入物理网络，与局域网设备通信。
+
+		# 下面三个适配器网卡可以将使同一局域网内互通，别人可以通过虚拟机ip访问到虚拟机
+
+		# 默认的端口转发（vmnet8）
+		# ubuntu.vm.network "forwarded_port", guest: 80, host: 8080
+
+		# 自定义静态 IP，便于 SSH 连接，IP 不变（vmnet1）
+		ubuntu.vm.network "private_network", ip: "192.168.37.20"
+		# 配置桥接模式（vmnet0）
+		ubuntu.vm.network "public_network", type: "bridge"
+		# 不同虚拟机可选值：virtualbox vmware_desktop等
+		ubuntu.vm.provider "vmware_desktop" do |vmware|
+
+			vmware.gui = false
+			vmware.memory = "8192" # 分配8GB内存
+			vmware.cpus = 4 # 分配2个CPU核心
+		end
+		# run: "always" 总是重新运行; inline: <<-SHELL 直接写脚本
+		ubuntu.vm.provision "shell", path: "init/ubuntu22-init.sh", args: ["root"]
+		# ubuntu.vm.provision "file", source: "C:/Users/root/init/wireguard", destination: "/etc/wireguard"
+	end
+
+
+	# 下载地址：https://portal.cloud.hashicorp.com/vagrant/discover/generic/centos7
+	config.vm.define 'centos7' do |centos|
+		centos.vm.box = 'centos7'
+		centos.vm.network "private_network", ip: "192.168.37.10"
+		# 同时开启桥接模式
+		centos.vm.network "public_network", type: "bridge"
+
+		centos.vm.provider "vmware_desktop" do |vmware|
+			vmware.gui = false
+			vmware.memory = "4096" # 分配4GB内存
+			vmware.cpus = 2 # 分配2个CPU核心
+		end
+		centos.vm.provision "shell", path: "init/centos7-init.sh", args: ["root"]
+	end
+
+  # Disable automatic box update checking. If you disable this, then
+  # boxes will only be checked for updates when the user runs
+  # `vagrant box outdated`. This is not recommended.
+  # config.vm.box_check_update = false
+
+  # Create a forwarded port mapping which allows access to a specific port
+  # within the machine from a port on the host machine. In the example below,
+  # accessing "localhost:8080" will access port 80 on the guest machine.
+  # NOTE: This will enable public access to the opened port
+  # config.vm.network "forwarded_port", guest: 80, host: 8080
+
+  # Create a forwarded port mapping which allows access to a specific port
+  # within the machine from a port on the host machine and only allow access
+  # via 127.0.0.1 to disable public access
+  # config.vm.network "forwarded_port", guest: 80, host: 8080, host_ip: "127.0.0.1"
+
+  # Create a private network, which allows host-only access to the machine
+  # using a specific IP.
+  # config.vm.network "private_network", ip: "192.168.33.10"
+
+  # Create a public network, which generally matched to bridged network.
+  # Bridged networks make the machine appear as another physical device on
+  # your network.
+  # config.vm.network "public_network"
+
+  # Share an additional folder to the guest VM. The first argument is
+  # the path on the host to the actual folder. The second argument is
+  # the path on the guest to mount the folder. And the optional third
+  # argument is a set of non-required options.
+  # config.vm.synced_folder "../data", "/vagrant_data"
+
+  # Disable the default share of the current code directory. Doing this
+  # provides improved isolation between the vagrant box and your host
+  # by making sure your Vagrantfile isn't accessible to the vagrant box.
+  # If you use this you may want to enable additional shared subfolders as
+  # shown above.
+  # config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  # Provider-specific configuration so you can fine-tune various
+  # backing providers for Vagrant. These expose provider-specific options.
+  # Example for VirtualBox:
+  #
+  # config.vm.provider "virtualbox" do |vb|
+  #   # Display the VirtualBox GUI when booting the machine
+  #   vb.gui = true
+  #
+  #   # Customize the amount of memory on the VM:
+  #   vb.memory = "1024"
+  # end
+  #
+  # View the documentation for the provider you are using for more
+  # information on available options.
+
+  # Enable provisioning with a shell script. Additional provisioners such as
+  # Ansible, Chef, Docker, Puppet and Salt are also available. Please see the
+  # documentation for more information about their specific syntax and use.
+  # config.vm.provision "shell", inline: <<-SHELL
+  #   apt-get update
+  #   apt-get install -y apache2
+  # SHELL
+end

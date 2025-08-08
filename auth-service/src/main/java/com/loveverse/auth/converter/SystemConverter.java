@@ -17,7 +17,7 @@ import org.mapstruct.*;
  * @since 2025/5/24 11:27
  */
 @Mapper(componentModel = "spring"/*,
-        unmappedSourcePolicy = ReportingPolicy.IGNORE // 全局忽略未映射的源字段*/
+        unmappedSourcePolicy = ReportingPolicy.IGNORE */// 全局忽略未映射的源字段*/
 )
 public interface SystemConverter {
     @Named("valid")
@@ -29,14 +29,14 @@ public interface SystemConverter {
     @Mappings({
             @Mapping(target = "id", ignore = true),
             @Mapping(target = "version", ignore = true),
-            @Mapping(target = "valid", ignore = true),
+            @Mapping(target = "valid", constant = "1"),
             @Mapping(target = "createTime", ignore = true),
             @Mapping(target = "updateTime", ignore = true)
     })
     SysRole convertRoleToEntity(SysRoleDTO sysRoleDTO);
 
     @Mappings({
-            @Mapping(target = "valid", ignore = true),
+            @Mapping(target = "valid", constant = "1"),
             @Mapping(target = "version", ignore = true)
     })
     SysRoleVO convertRoleToVO(SysRole sysRole);
@@ -44,14 +44,14 @@ public interface SystemConverter {
     @Mappings({
             @Mapping(target = "id", ignore = true),
             @Mapping(target = "version", ignore = true),
-            @Mapping(target = "valid", ignore = true),
+            @Mapping(target = "valid", constant = "1"),
             @Mapping(target = "createTime", ignore = true),
             @Mapping(target = "updateTime", ignore = true)
     })
     SysModule convertModuleToEntity(SysModuleDTO sysModuleDTO);
 
     @Mappings({
-            @Mapping(target = "valid", ignore = true),
+            @Mapping(target = "valid", constant = "1"),
             @Mapping(target = "version", ignore = true)
     })
     SysModuleVO convertModuleToVO(SysModule sysModule);
@@ -59,14 +59,14 @@ public interface SystemConverter {
     @Mappings({
             @Mapping(target = "id", ignore = true),
             @Mapping(target = "version", ignore = true),
-            @Mapping(target = "valid", ignore = true),
+            @Mapping(target = "valid", constant = "1"),
             @Mapping(target = "createTime", ignore = true),
             @Mapping(target = "updateTime", ignore = true)
     })
     SysDict convertDictToEntity(SysDictDTO sysDictDTO);
 
     @Mappings({
-            @Mapping(target = "valid", ignore = true),
+            @Mapping(target = "valid", constant = "1"),
             @Mapping(target = "version", ignore = true)
     })
     SysDictVO convertDictToVO(SysDict sysDict);

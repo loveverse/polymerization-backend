@@ -9,7 +9,7 @@
 - 中科大镜像： `https://mirrors.tuna.tsinghua.edu.cn/`
 - 因为使用的是vm ware，所以选择不同虚拟化技术，vmware对应的是 `VMwareFusion` 所以镜像链接使用
 - `https://mirrors.ustc.edu.cn/centos-cloud/centos/7/vagrant/x86_64/images/CentOS-7-x86_64-Vagrant-2004_01.VMwareFusion.box`
-- ubuntu镜像： `https://portal.cloud.hashicorp.com/vagrant/discover/generic/ubuntu1804`
+- ubuntu镜像： `https://portal.cloud.hashicorp.com/vagrant/discover/generic/ubuntu2204`
 - 1.将镜像下载到本地安装
 - `vagrant box add [box名称] [本地镜像文件路径]`:路径不能有中文
 - `vagrant box list`:查看是否安装成功
@@ -117,3 +117,5 @@ Editor -> File and Code Templates
 
 # spring security 学习
 https://www.cnblogs.com/lvlaotou/p/18114025#_caption_0
+
+## nacos配置需要新建命名空间
