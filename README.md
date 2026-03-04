@@ -119,3 +119,4 @@ Editor -> File and Code Templates
 https://www.cnblogs.com/lvlaotou/p/18114025#_caption_0
 
 ## nacos配置需要新建命名空间
+1
