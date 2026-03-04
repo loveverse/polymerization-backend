@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.lunara</groupId>
+        <artifactId>polymerization-backend</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+    <artifactId>oauth-service</artifactId>
+    <name>oauth-service</name>
+    <description>oauth-service</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-mybatis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-redis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-feign</artifactId>
+        </dependency>
+
+
+        <dependency>
+            <groupId>com.lunara.boot</groupId>
+            <artifactId>lunara-boot-oauth</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.boot</groupId>
+            <artifactId>lunara-boot-message</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.boot</groupId>
+            <artifactId>lunara-boot-platform</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.lunara.boot</groupId>
+                    <artifactId>lunara-boot-admin</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-http</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-json</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.session</groupId>
+            <artifactId>spring-session-data-redis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>eu.bitwalker</groupId>
+            <artifactId>UserAgentUtils</artifactId>
+            <version>1.21</version>
+        </dependency>
+
+        <dependency>
+            <groupId>cz.mallat.uasparser</groupId>
+            <artifactId>uasparser</artifactId>
+            <version>0.6.0</version>
+        </dependency>
+
+    </dependencies>
+</project>

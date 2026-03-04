@@ -1,0 +1,28 @@
+# mysql 自定义字段
+DATABASE_IP: 192.168.37.10
+DATABASE_PORT: 3306
+DATABASE_NAME: auth_dev
+
+# 服务在不同机器上须重新指定ip
+spring:
+  cloud:
+    nacos:
+      config:
+        server-addr: 192.168.37.10:8848
+        file-extension: yaml
+        namespace: 33c33683-3683-44f3-a83c-32b46ca985dd
+        # 禁用配置中心
+#        enabled: false
+      discovery:
+        server-addr: 192.168.37.10:8848
+        namespace: 33c33683-3683-44f3-a83c-32b46ca985dd
+  datasource:
+    username: root
+    password: 123456
+  redis:
+    username: root
+#    password: 123456
+    database: 2
+    host: ${DATABASE_IP}
+    port: 6379
+

@@ -12,11 +12,11 @@ Vagrant.configure("2") do |config|
 
   # Every Vagrant development environment requires a box. You can search for
   # boxes at https://vagrantcloud.com/search.
-
+  
   # 注意事项：
 	# - 需要根据不同虚拟机下载不同环境
 	# - 使用 vm ware 还需要下载 vagrant plugin install vagrant-vmware-desktop 和 vagrant-vmware-utility
-
+  
   # 下载地址：https://portal.cloud.hashicorp.com/vagrant/discover/generic/ubuntu2204
   config.vm.define 'ubuntu22' do |ubuntu|
 		ubuntu.vm.box = 'ubuntu22'
@@ -47,22 +47,22 @@ Vagrant.configure("2") do |config|
 		# ubuntu.vm.network "forwarded_port", guest: 80, host: 8080
 
 		# 自定义静态 IP，便于 SSH 连接，IP 不变（vmnet1）
-		ubuntu.vm.network "private_network", ip: "192.168.37.20"
+		ubuntu.vm.network "private_network", ip: "192.168.37.10"
 		# 配置桥接模式（vmnet0）
 		ubuntu.vm.network "public_network", type: "bridge"
 		# 不同虚拟机可选值：virtualbox vmware_desktop等
 		ubuntu.vm.provider "vmware_desktop" do |vmware|
 
 			vmware.gui = false
-			vmware.memory = "8192" # 分配8GB内存
-			vmware.cpus = 4 # 分配2个CPU核心
+			vmware.memory = "32768" # 分配32GB内存
+			vmware.cpus = 8 # 分配8个CPU核心
 		end
 		# run: "always" 总是重新运行; inline: <<-SHELL 直接写脚本
 		ubuntu.vm.provision "shell", path: "init/ubuntu22-init.sh", args: ["root"]
 		# ubuntu.vm.provision "file", source: "C:/Users/root/init/wireguard", destination: "/etc/wireguard"
 	end
-
-
+	
+	
 	# 下载地址：https://portal.cloud.hashicorp.com/vagrant/discover/generic/centos7
 	config.vm.define 'centos7' do |centos|
 		centos.vm.box = 'centos7'

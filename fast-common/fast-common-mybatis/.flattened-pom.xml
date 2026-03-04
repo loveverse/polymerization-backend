@@ -3,13 +3,13 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.loveverse</groupId>
+    <groupId>com.lunara.common</groupId>
     <artifactId>fast-common</artifactId>
     <version>1.0.0</version>
   </parent>
-  <groupId>com.loveverse.mybatis</groupId>
   <artifactId>fast-common-mybatis</artifactId>
   <version>1.0.0</version>
+  <name>fast-common-mybatis</name>
   <description>数据库、连接池、orm 模型、自动生成表字段</description>
   <dependencies>
     <dependency>
@@ -21,8 +21,8 @@
       <artifactId>spring-webmvc</artifactId>
     </dependency>
     <dependency>
-      <groupId>mysql</groupId>
-      <artifactId>mysql-connector-java</artifactId>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
     </dependency>
     <dependency>
       <groupId>com.alibaba</groupId>

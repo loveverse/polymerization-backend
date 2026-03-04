@@ -1,0 +1,20 @@
+package com.lunara.core.convert.exception;
+
+import java.io.Serial;
+
+/**
+ * <p>
+ * 日期转换异常
+ * </p>
+ *
+ * @author qingsheng.chen 2018/8/20 星期一 19:44
+ */
+public class DateConvertException extends RuntimeException {
+
+    @Serial
+    private static final long serialVersionUID = -847651565156777077L;
+
+    public DateConvertException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}

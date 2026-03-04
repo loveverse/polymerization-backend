@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.lunara.boot</groupId>
+        <artifactId>lunara-boot-parent</artifactId>
+        <version>${revision}</version>
+    </parent>
+
+
+    <artifactId>lunara-boot-platform</artifactId>
+    <name>lunara-boot-platform</name>
+    <description>lunara-boot-platform</description>
+
+    <dependencies>
+        <!-- hzero -->
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.boot</groupId>
+            <artifactId>lunara-boot-admin</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-redis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-mybatis</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-feign</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-keyencrypt</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.lunara.boot</groupId>
+            <artifactId>lunara-boot-file</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>com.lunara.boot</groupId>
+            <artifactId>lunara-boot-message</artifactId>
+        </dependency>
+
+        <!-- mysql -->
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <!-- spring-boot -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-aop</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+        <!-- commons -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-collections4</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-yaml</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.velocity</groupId>
+            <artifactId>velocity</artifactId>
+            <version>1.7</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>commons-lang</groupId>
+                    <artifactId>commons-lang</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>ognl</groupId>
+            <artifactId>ognl</artifactId>
+            <version>3.2.6</version>
+        </dependency>
+        <!-- groovy驱动 -->
+        <dependency>
+            <groupId>org.codehaus.groovy</groupId>
+            <artifactId>groovy-all</artifactId>
+            <version>2.4.7</version>
+        </dependency>
+        <dependency>
+            <groupId>org.kohsuke</groupId>
+            <artifactId>groovy-sandbox</artifactId>
+            <version>1.6</version>
+        </dependency>
+    </dependencies>
+</project>

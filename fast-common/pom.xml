@@ -3,20 +3,28 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.loveverse</groupId>
+        <groupId>com.lunara</groupId>
         <artifactId>polymerization-backend</artifactId>
         <version>${revision}</version>
     </parent>
+
     <artifactId>fast-common</artifactId>
+    <groupId>com.lunara.common</groupId>
     <name>fast-common</name>
-    <packaging>pom</packaging>
     <description>公共依赖聚合管理</description>
 
+    <packaging>pom</packaging>
+
     <modules>
-        <module>fast-common-dependencies</module>
         <module>fast-common-core</module>
         <module>fast-common-mybatis</module>
         <module>fast-common-redis</module>
+        <module>fast-common-lock</module>
         <module>fast-common-security</module>
+        <module>fast-common-oss</module>
+        <module>fast-common-swagger</module>
+        <module>fast-common-excel</module>
+        <module>fast-common-keyencrypt</module>
+        <module>fast-common-feign</module>
     </modules>
 </project>

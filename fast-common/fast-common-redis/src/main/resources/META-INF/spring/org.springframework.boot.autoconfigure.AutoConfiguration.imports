@@ -1,1 +1,2 @@
-com.loveverse.redis.RedisAutoConfiguration
+com.lunara.redis.HZeroRedisAutoConfiguration
+com.lunara.redis.captcha.CaptchaAutoConfiguration

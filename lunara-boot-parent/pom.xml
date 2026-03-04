@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.lunara</groupId>
+        <artifactId>polymerization-backend</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <groupId>com.lunara.boot</groupId>
+    <artifactId>lunara-boot-parent</artifactId>
+    <name>lunara-boot-parent</name>
+    <description>lunara-boot-parent</description>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>lunara-boot-admin</module>
+        <module>lunara-boot-message</module>
+        <module>lunara-boot-import</module>
+        <module>lunara-boot-platform</module>
+        <module>lunara-boot-scheduler</module>
+        <module>lunara-boot-file</module>
+        <module>lunara-boot-iam</module>
+        <module>lunara-boot-oauth</module>
+        <module>lunara-boot-report</module>
+    </modules>
+</project>

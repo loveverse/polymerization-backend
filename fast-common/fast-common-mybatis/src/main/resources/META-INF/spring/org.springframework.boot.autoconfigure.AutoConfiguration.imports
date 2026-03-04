@@ -1,1 +1,10 @@
-com.loveverse.mybatis.MybatisAutoConfiguration
+io.choerodon.mybatis.MybatisMapperAutoConfiguration
+io.choerodon.mybatis.helper.MybatisHelperAutoConfiguration
+io.choerodon.mybatis.TimestampAutoConfiguration
+com.lunara.mybatis.config.AopProxyConfig
+com.lunara.mybatis.config.BatchInsertHelperConfig
+com.lunara.mybatis.config.DatabaseIdConfig
+com.lunara.mybatis.config.HzeroMybatisMapperConfig
+com.lunara.mybatis.config.SecurityTokenProperty
+com.lunara.mybatis.config.WebMvcConfig
+com.lunara.mybatis.parser.autoconfigure.SqlParserInterceptorConfiguration

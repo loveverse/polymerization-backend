@@ -1,0 +1,26 @@
+# https://wgdashboard.dev/
+# 启动后地址：http://ip:10086/
+# 注：需要放行端口
+name: lunara # 域名
+services:
+  wgdashboard:
+    image: ghcr.io/wgdashboard/wgdashboard:latest
+    restart: unless-stopped
+    container_name: wgdashboard
+
+    #    ports:
+    #      - 10086:10086/tcp
+    #      - 51820:51820/udp
+    # 使用 host 网络模式
+    network_mode: host
+
+    volumes:
+      - /srv/wg/wireguard-conf:/etc/wireguard
+      - /srv/wg/wgdashboard-data:/opt/wgdashboard/data
+      - /srv/wg/wgdashboard-db:/opt/wgdashboard/src/db
+      - /srv/wg/wg-dashboard.ini:/opt/wgdashboard/src/wg-dashboard.ini  # 文件挂载
+    mem_limit: 128m
+
+    cap_add:
+      - NET_ADMIN # 容器执行网络管理操作
+      - SYS_MODULE # 允许容器操作内核模块

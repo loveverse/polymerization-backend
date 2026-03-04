@@ -3,10 +3,11 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>com.loveverse</groupId>
+    <groupId>com.lunara</groupId>
     <artifactId>polymerization-backend</artifactId>
     <version>1.0.0</version>
   </parent>
+  <groupId>com.lunara.common</groupId>
   <artifactId>fast-common</artifactId>
   <version>1.0.0</version>
   <packaging>pom</packaging>
@@ -18,5 +19,6 @@
     <module>fast-common-mybatis</module>
     <module>fast-common-redis</module>
     <module>fast-common-security</module>
+    <module>fast-common-oss</module>
   </modules>
 </project>

@@ -1,7 +1,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>com.loveverse</groupId>
+    <groupId>com.lunara</groupId>
     <artifactId>polymerization-backend</artifactId>
     <version>${revision}</version>
     <name>${project.artifactId}</name>
@@ -11,10 +11,10 @@
     <modules>
         <module>fast-common</module>
         <module>gateway-service</module>
-        <module>file-upload-service</module>
-        <module>java-study</module>
-        <module>auth-service</module>
-        <module>services/wallpaper-web-service</module>
+        <module>oauth-service</module>
+        <module>iam-service</module>
+        <module>platform-service</module>
+        <!--<module>file-service</module>-->
     </modules>
 
     <properties>
@@ -23,18 +23,20 @@
         <!-- 统一项目版本 -->
         <revision>1.0.0</revision>
 
-        <java.version>1.8</java.version>
+        <!-- JDK 17 -->
+        <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <!-- spring 系列 -->
-        <spring-boot.version>2.7.18</spring-boot.version>
-        <spring-cloud.version>2021.0.5</spring-cloud.version>
-        <!-- 2021.0.1.0及之后的版本移除了对 Ribbon 默认依赖 -->
-        <spring-cloud-alibaba.version>2021.0.5.0</spring-cloud-alibaba.version>
-        <lombok.version>1.18.36</lombok.version>
 
-        <!-- 打包部署插件相关 -->
-        <maven-compiler-plugin.version>3.8.1</maven-compiler-plugin.version>
+        <!-- Spring系列 -->
+        <spring-boot.version>3.2.8</spring-boot.version>
+        <spring-cloud.version>2023.0.0</spring-cloud.version>
+        <spring-cloud-alibaba.version>2023.0.1.0</spring-cloud-alibaba.version>
+        <lombok.version>1.18.34</lombok.version>
+        <hutool.version>5.8.36</hutool.version>
+        <knife4j.version>4.4.0</knife4j.version>
+
+        <!-- 打包部署插件 -->
+        <maven-compiler-plugin.version>3.12.1</maven-compiler-plugin.version>
         <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
         <flatten-maven-plugin.version>1.6.0</flatten-maven-plugin.version>
     </properties>
@@ -46,17 +48,6 @@
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
         </dependency>
-        <!--单元测试-->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-devtools</artifactId>
-            <scope>runtime</scope>
-        </dependency>
     </dependencies>
 
     <!--统一管理依赖，并没有在项目中导入，子项目使用parent时，可以不用写版本，自动会使用这里的版本-->
@@ -64,8 +55,8 @@
         <dependencies>
             <!-- fast-common 公共管理依赖 -->
             <dependency>
-                <groupId>com.loveverse.dependencies</groupId>
-                <artifactId>fast-common-dependencies</artifactId>
+                <groupId>com.lunara</groupId>
+                <artifactId>lunara-dependencies</artifactId>
                 <version>${revision}</version>
                 <type>pom</type>
                 <scope>import</scope>
@@ -94,6 +85,22 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <!--hutool bom 工具类-->
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-bom</artifactId>
+                <version>${hutool.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!--knife4j:集Swagger3 和 OpenAPI3 为一体的增强解决方案-->
+            <dependency>
+                <groupId>com.github.xiaoymin</groupId>
+                <artifactId>knife4j-dependencies</artifactId>
+                <version>${knife4j.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -118,21 +125,21 @@
                 <filtering>true</filtering>
             </resource>
             <!-- 主资源目录（启用过滤,仅打包 application.yaml） -->
-<!--            <resource>-->
-<!--                <directory>src/main/resources</directory>-->
-<!--                <filtering>true</filtering> &lt;!&ndash; 关键：启用占位符替换 &ndash;&gt;-->
-<!--                <excludes>-->
-<!--                    <exclude>application*.yaml</exclude> &lt;!&ndash; 排除所有配置不会到jar中，分离配置文件 &ndash;&gt;-->
-<!--                </excludes>-->
-<!--            </resource>-->
+            <!--<resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering> &lt;!&ndash; 关键：启用占位符替换 &ndash;&gt;
+                <excludes>
+                    <exclude>application*.yaml</exclude> &lt;!&ndash; 排除所有配置不会到jar中，分离配置文件 &ndash;&gt;
+                </excludes>
+            </resource>-->
             <!-- 其他资源（不启用过滤） -->
-<!--            <resource>-->
-<!--                <directory>src/main/resources</directory>-->
-<!--                <filtering>false</filtering>-->
-<!--                <excludes>-->
-<!--                    <exclude>application.yaml</exclude>-->
-<!--                </excludes>-->
-<!--            </resource>-->
+            <!--<resource>
+                <directory>src/main/resources</directory>
+                <filtering>false</filtering>
+                <excludes>
+                    <exclude>application.yaml</exclude>
+                </excludes>
+            </resource>-->
         </resources>
         <pluginManagement>
             <plugins>
@@ -143,9 +150,9 @@
                     <version>${spring-boot.version}</version>
                     <configuration>
                         <finalName>${jar-name}</finalName>
-<!--                        <layers>-->
-<!--                            <enabled>true</enabled>-->
-<!--                        </layers>-->
+                        <!--<layers>
+                            <enabled>true</enabled>
+                        </layers>-->
                     </configuration>
                     <!--在构建生命周期中执行一组目标的配置。每个目标可能有不同的配置。 -->
                     <executions>
@@ -154,7 +161,6 @@
                             <goals>
                                 <goal>repackage</goal>
                             </goals>
-
                         </execution>
                     </executions>
                 </plugin>
@@ -193,9 +199,9 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <!-- 动态获取 maven settings.xml 中的配置 -->
-                    <source>${maven.compiler.source}</source>
-                    <target>${maven.compiler.target}</target>
+                    <!-- 这里可以 动态获取 maven settings.xml 中的配置 -->
+                    <source>${java.version}</source>
+                    <target>${java.version}</target>
                     <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
@@ -255,22 +261,22 @@
         </pluginRepository>
     </pluginRepositories>
 
-        <profiles>
-            <!-- dev开发环境配置,prod为生产环境配置,没有测试人员暂不配置test -->
-            <profile>
-                <id>dev</id>
-                <properties>
-                    <profileActive>dev</profileActive>
-                </properties>
-                <activation>
-                    <activeByDefault>true</activeByDefault>
-                </activation>
-            </profile>
-            <profile>
-                <id>prod</id>
-                <properties>
-                    <profileActive>prod</profileActive>
-                </properties>
-            </profile>
-        </profiles>
+    <profiles>
+        <!-- dev开发环境配置,prod为生产环境配置,没有测试人员暂不配置test -->
+        <profile>
+            <id>dev</id>
+            <properties>
+                <profileActive>dev</profileActive>
+            </properties>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+        </profile>
+        <profile>
+            <id>prod</id>
+            <properties>
+                <profileActive>prod</profileActive>
+            </properties>
+        </profile>
+    </profiles>
 </project>

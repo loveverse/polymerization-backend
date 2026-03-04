@@ -29,68 +29,20 @@ enable_ssh_password_login() {
 write_wireguard_config() {
     cat > /etc/wireguard/wg0.conf <<EOF
 [Interface]
-PrivateKey = uGcQEZWUd+S4tV7ngS4TCGnCZnZcDMF5/bzJlTtSNXQ=
-Address = 192.168.155.10/24
+PrivateKey = EAhfEt64yOnkVrM/nK4MXowTZcT0FY5I8uOFOMKy+2Y=
+Address = 10.0.0.3/32
 
 [Peer]
-PublicKey = Rj4hOL2DM+ezvFLZZwFSB+XuINEGLPRXGcyJBm/RbU8=
-AllowedIPs = 192.168.155.0/24
-Endpoint = 1.15.42.9:51820
+PublicKey = U4NyLu7fYjuEnDdZL+wESSWU6mHpUmXFzHwJSIcy8SY=
+AllowedIPs = 10.0.0.0/24
+Endpoint = wg.lunara.vip:51820
 PersistentKeepalive = 25
 EOF
     chmod 600 /etc/wireguard/wg0.conf
     echo "已写入 wireGuard 配置到 /etc/wireguard/wg0.conf"
 }
 
-# 写入私钥
-write_private_key() {
-    echo 'uGcQEZWUd+S4tV7ngS4TCGnCZnZcDMF5/bzJlTtSNXQ=' > /etc/wireguard/server_privatekey
-    chmod 600 /etc/wireguard/server_privatekey
-    echo "已写入私钥到 /etc/wireguard/server_privatekey"
-}
 
-# 写入公钥
-write_public_key() {
-    echo 'cOIT7iSZTnfVRdgP/DCrI/UPfTTdOn46CrWm0TXkewM=' > /etc/wireguard/server_publickey
-    chmod 600 /etc/wireguard/server_publickey
-    echo "已写入公钥到 /etc/wireguard/server_publickey"
-}
-
-# 写入重启脚本
-write_restart_sh() {
-     cat > /etc/wireguard/restart.sh <<'EOF'
-#!/bin/bash
-CONFIG_FILE='/etc/wireguard/wg0.conf'
-INTERFACE='wg0'
-if [ ! -f "$CONFIG_FILE" ]; then
-    echo "Error: Config $CONFIG_FILE not found." >&2
-    exit 1
-fi
-echo "Stopping $INTERFACE..."
-wg-quick down "$CONFIG_FILE" 2>/dev/null
-sleep 1
-echo "Starting $INTERFACE..."
-if wg-quick up "$CONFIG_FILE"; then
-    echo "WireGuard restarted."
-    wg show "$INTERFACE"
-else
-    echo "Error: Failed to start." >&2
-    exit 1
-fi
-EOF
-    chmod +x /etc/wireguard/restart.sh
-    echo "已写入重启脚本到 /etc/wireguard/restart.sh"
-}
-
-# 写入停止脚本
-write_stop_sh() {
-    cat > /etc/wireguard/stop.sh <<'EOF'
-#!/bin/bash
-wg-quick down /etc/wireguard/wg0.conf
-EOF
-    chmod +x /etc/wireguard/stop.sh
-    echo "已写入停止脚本到 /etc/wireguard/stop.sh"
-}
 
 # 安装并初始化 wireGuard
 install_wireguard() {
@@ -105,14 +57,10 @@ install_wireguard() {
         mkdir -p /etc/wireguard
         echo "创建 /etc/wireguard 目录成功"
         write_wireguard_config
-        write_private_key
-        write_public_key
-        write_restart_sh
-        write_stop_sh
     else
         echo "/etc/wireguard 目录已存在，跳过创建"
     fi
-
+ 
 }
 
 # 配置 Docker 镜像加速
@@ -147,7 +95,7 @@ EOF
     fi
 }
 
-# 安装 docker
+# 安装 docker 
 install_docker() {
     if command -v docker &>/dev/null; then
         echo "Docker 已安装，跳过安装。"
@@ -173,7 +121,7 @@ install_docker() {
     # 安装 Docker
     apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 
-
+    
     # 启动并设置开机自启
     systemctl enable docker
     systemctl start docker
@@ -202,3 +150,5 @@ main() {
 
 # 执行主程序
 main "$1"
+
+http_proxy=http://192.168.31.92:12809 git clone -b compose --depth 1 https://github.com/cedar2025/Xboard

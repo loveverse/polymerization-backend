@@ -1,0 +1,15 @@
+com.lunara.boot.autoconfigure.platform.PlatformAutoConfiguration
+com.lunara.boot.platform.data.autoconfigure.PermissionDataAutoConfiguration
+com.lunara.boot.platform.event.autoconfigure.EventAutoConfiguration
+com.lunara.boot.platform.lov.autoconfigure.LovAutoConfiguration
+com.lunara.boot.platform.code.autoconfigure.CodeAutoConfigure
+com.lunara.boot.platform.rule.autoconfigure.RuleScriptAutoConfigure
+com.lunara.boot.platform.ds.autoconfigure.DsAutoConfigure
+com.lunara.boot.platform.permission.autoconfigure.PermissionAutoConfiguration
+com.lunara.boot.platform.profile.autoconfigure.ProfileAutoConfigure
+com.lunara.boot.platform.entity.autoconfigure.EntityRegistAutoConfiguration
+com.lunara.boot.platform.common.autoconfigure.CommonAutoConfigure
+com.lunara.boot.platform.plugin.autoconfigure.PluginAutoConfig
+com.lunara.boot.platform.export.DefaultAsyncExportAutoConfiguration
+com.lunara.boot.platform.form.autoconfigure.FormAutoConfiguration
+com.lunara.boot.platform.language.autoconfigure.LanguageAutoRefreshAutoConfiguration

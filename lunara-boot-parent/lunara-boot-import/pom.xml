@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.lunara.boot</groupId>
+        <artifactId>lunara-boot-parent</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <artifactId>lunara-boot-import</artifactId>
+    <description>通用导入组件，结合导入服务使用</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-mybatis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-feign</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.common</groupId>
+            <artifactId>fast-common-excel</artifactId>
+        </dependency>
+<!--        <dependency>-->
+<!--            <groupId>com.lunara.starter</groupId>-->
+<!--            <artifactId>hzero-starter-fragment</artifactId>-->
+<!--        </dependency>-->
+        <dependency>
+            <groupId>com.lunara.boot</groupId>
+            <artifactId>lunara-boot-platform</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.lunara.boot</groupId>
+            <artifactId>lunara-boot-file</artifactId>
+        </dependency>
+        <!-- excel -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+            <version>4.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml-schemas</artifactId>
+            <version>4.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>4.1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.monitorjbl</groupId>
+            <artifactId>xlsx-streamer</artifactId>
+            <version>2.1.0</version>
+        </dependency>
+        <!-- csv -->
+        <dependency>
+            <groupId>net.sourceforge.javacsv</groupId>
+            <artifactId>javacsv</artifactId>
+            <version>2.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>commons-lang</groupId>
+            <artifactId>commons-lang</artifactId>
+            <version>2.6</version>
+        </dependency>
+
+
+        <!--流校验器-->
+        <dependency>
+            <groupId>com.baidu.unbiz</groupId>
+            <artifactId>fluent-validator</artifactId>
+            <version>1.0.9</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.slf4j</groupId>
+                    <artifactId>slf4j-log4j12</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>2.4</version>
+                <configuration>
+                    <excludes>
+                        <exclude>javax/**</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

@@ -4,14 +4,13 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
-        <groupId>com.loveverse</groupId>
+        <groupId>com.lunara.common</groupId>
         <artifactId>fast-common</artifactId>
         <version>${revision}</version>
     </parent>
 
-
-    <groupId>com.loveverse.security</groupId>
     <artifactId>fast-common-security</artifactId>
+    <name>fast-common-security</name>
     <description>通用用户认证，权限校验</description>
     <packaging>jar</packaging>
 
@@ -21,8 +20,32 @@
           <artifactId>spring-boot-starter-security</artifactId>
       </dependency>
       <dependency>
+          <groupId>org.springframework.security</groupId>
+          <artifactId>spring-security-oauth2-resource-server</artifactId>
+      </dependency>
+      <dependency>
+          <groupId>org.springframework.security</groupId>
+          <artifactId>spring-security-oauth2-authorization-server</artifactId>
+      </dependency>
+      <dependency>
+          <groupId>org.springframework.cloud</groupId>
+          <artifactId>spring-cloud-starter-openfeign</artifactId>
+      </dependency>
+      <dependency>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter</artifactId>
+      </dependency>
+      <dependency>
           <groupId>io.jsonwebtoken</groupId>
-          <artifactId>jjwt</artifactId>
+          <artifactId>jjwt-api</artifactId>
+      </dependency>
+      <dependency>
+          <groupId>io.jsonwebtoken</groupId>
+          <artifactId>jjwt-impl</artifactId>
+      </dependency>
+      <dependency>
+          <groupId>io.jsonwebtoken</groupId>
+          <artifactId>jjwt-jackson</artifactId>
       </dependency>
   </dependencies>
 
